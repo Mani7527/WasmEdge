@@ -256,7 +256,7 @@ genParamPair(const WasmEdge_Value *Val, const uint32_t Len) {
       break;
     }
     default:
-      assumingUnreachable();
+      break;
     }
   }
   return {VVec, TVec};

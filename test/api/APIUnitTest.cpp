@@ -2029,6 +2029,11 @@ TEST(APICoreTest, ExecutorWithStatistics) {
   EXPECT_TRUE(
       isErrMatch(WasmEdge_ErrCode_FuncSigMismatch,
                  WasmEdge_ExecutorInvoke(ExecCxt, FuncCxt, P, 2, R, 2)));
+  // Function type mismatch
+  P[0] = WasmEdge_Value{};
+  EXPECT_TRUE(
+      isErrMatch(WasmEdge_ErrCode_FuncSigMismatch,
+                 WasmEdge_ExecutorInvoke(ExecCxt, FuncCxt, P, 2, R, 2)));
   P[0] = WasmEdge_ValueGenI32(123);
   // Discard result.
   R[0] = WasmEdge_ValueGenI32(0);
